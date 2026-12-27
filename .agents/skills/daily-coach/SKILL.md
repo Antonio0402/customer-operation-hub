@@ -32,8 +32,9 @@ Guide the user through one task at a time from `docs/ai_application_engineer_24_
 ### 3. Deliver the manual-coding guide
 - Scope the guide to fit the calendar's 60-minute hands-on coding block.
 - Break the work into numbered steps. Each step includes:
-  - **Skill / Why:** 1–2 sentences on the underlying engineering concept.
+  - **ELI5 Concept (`/eli5`):** Explain the concept using the `eli5` structure ([eli5 skill](/Users/antonio/.gemini/antigravity-cli/skills/eli5/SKILL.md)): **What** (1 sentence) -> **Analogy** (concrete everyday mental model) -> **How it works here** (technical mechanism) -> **So what** (why it matters for this hub).
   - **Exact commands & code:** Copy-pasteable, macOS-safe (quote paths with spaces), honoring repo conventions (`core-api` owns DB migrations/writes; `ai-gateway` read-only SQL in Phase 1).
+  - **Symfony CLI first (`/apps/core-api`):** Prefer `symfony` CLI (`symfony new`, `symfony server:start`, `symfony console ...`) and Maker generators (`symfony console make:entity`, `make:migration`, `make:controller`, `make:message`) over raw `php bin/console` or manual boilerplate. When building Twig/Turbo/Stimulus admin views (e.g., Phase 3), invoke `symfony-ux`.
   - **Checkpoint:** Concrete command(s) and expected output proving the step succeeded.
 - Whenever new domain terms or qualifying ADRs crystallize in Step 2, include updating `GLOSSARY.md` or `docs/adr/` as an explicit manual step.
 - **Done when:** The guide covers the full calendar item with verifiable checkpoints.
