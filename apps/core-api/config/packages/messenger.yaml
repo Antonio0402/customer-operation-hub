@@ -15,6 +15,7 @@ messenger:
     routing:
         # Route your messages to the transports
         'App\Message\PingMessage': async
+        'App\Message\ProcessDocumentMessage': async
 
 # when@test:
 #    messenger:
